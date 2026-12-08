@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stuti Jain — Tropical Underwater Portfolio</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with form plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'reef-cyan': '#1cb5b8',
+            'reef-teal': '#2dd4bf',
+            'reef-light-cyan': '#45e3df',
+            'reef-glow': 'rgba(45, 212, 191, 0.35)',
+            'tropical-blue': '#0e7490',
+            'tropical-deep': '#033644'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Outfit"', 'sans-serif'],
+            heading: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Vibrant Tropical Turquoise & Glowing Aquamarine Atmosphere */
+    body {
+      background-color: #085163;
+      color: #e6fffa;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Continuous Illuminated Tropical Sea Gradient */
+    .ocean-container {
+      background: radial-gradient(circle at 50% 0%, #17a2b8 0%, #0d738a 25%, #08586c 50%, #054859 75%, #033644 100%);
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Soft Sun Caustic Rays */
+    .caustic-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(255,255,255,0.12) 0%, transparent 40%, rgba(255,255,255,0.08) 70%, transparent 100%),
+                  repeating-linear-gradient(75deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 45px, transparent 45px, transparent 130px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Translucent Glowing Cyan Frosted Glass Cards */
+    .glass-card {
+      background: rgba(3, 48, 60, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 30, 40, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card:hover {
+      border-color: rgba(69, 227, 223, 0.65);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(28, 181, 184, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    /* Floating Marine Companion */
+    @keyframes fish-bob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(-2deg); }
+    }
+    .fish-bob {
+      animation: fish-bob 4s ease-in-out infinite;
+    }
+
+    /* Rapid tail wiggle for active follower fish */
+    @keyframes fish-wiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-5deg) scale(1.02); }
+      75% { transform: rotate(5deg) scale(0.98); }
+    }
+    .fish-swimming-active {
+      animation: fish-wiggle 0.28s ease-in-out infinite !important;
+    }
+
+    /* Sea Plant Gentle Ocean Current Sway */
+    @keyframes sway-left {
+      0%, 100% { transform: rotate(0deg) skewX(0deg); }
+      50% { transform: rotate(4.5deg) skewX(2.5deg); }
+    }
+    @keyframes sway-right {
+      0%, 100% { transform: rotate(0deg) skewX(0deg); }
+      50% { transform: rotate(-5deg) skewX(-3deg); }
+    }
+    .sway-1 {
+      transform-origin: bottom center;
+      animation: sway-left 6.5s ease-in-out infinite;
+    }
+    .sway-2 {
+      transform-origin: bottom center;
+      animation: sway-right 8s ease-in-out infinite;
+    }
+
+    /* Subtle Translucent Rising Bubbles */
+    @keyframes bubble-drift {
+      0% { transform: translateY(105vh) translateX(0) scale(0.7); opacity: 0; }
+      20% { opacity: 0.65; }
+      80% { opacity: 0.65; }
+      100% { transform: translateY(-10vh) translateX(30px) scale(1.1); opacity: 0; }
+    }
+    .ambient-bubble {
+      position: fixed;
+      bottom: -40px;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(45, 212, 191, 0.35) 60%, rgba(255, 255, 255, 0.1) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      animation: bubble-drift linear infinite;
+    }
+
+    /* Drag bubble particle styles */
+    .drag-bubble {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 32%, rgba(255,255,255,0.95), rgba(69,227,223,0.55) 55%, rgba(255,255,255,0.1) 100%);
+      border: 1px solid rgba(255,255,255,0.75);
+      box-shadow: 0 0 10px rgba(45,212,191,0.5);
+      z-index: 48;
+      transition: transform 1.2s cubic-bezier(0.12, 0.8, 0.32, 1), opacity 1.2s cubic-bezier(0.12, 0.8, 0.32, 1);
+    }
+
+    /* Draggable elements cursor style */
+    .draggable-fish {
+      cursor: grab !important;
+      user-select: none;
+      touch-action: none;
+    }
+    .draggable-fish:active {
+      cursor: grabbing !important;
+    }
+
+    /* Depth Navigation Tracker Active Pill */
+    .nav-link.active {
+      background: rgba(45, 212, 191, 0.35);
+      color: #ffffff;
+      border-color: rgba(69, 227, 223, 0.6);
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.4);
+    }
+
+    /* Smooth reveal transitions */
+    .fade-up-element {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-up-element.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="selection:bg-teal-300 selection:text-teal-950">
+<!-- Ambient Tropical Sun Caustic Rays Overlay -->
+<div class="caustic-overlay"></div>
+<!-- Increased Ambient Translucent Rising Bubbles Layer across the vertical depth -->
+<div class="fixed inset-0 pointer-events-none z-10 overflow-hidden" id="ambient-bubbles-layer">
+<div class="ambient-bubble" style="width: 14px; height: 14px; left: 8%; animation-duration: 9s; animation-delay: 0s;"></div>
+<div class="ambient-bubble" style="width: 8px; height: 8px; left: 16%; animation-duration: 13s; animation-delay: 2s;"></div>
+<div class="ambient-bubble" style="width: 22px; height: 22px; left: 24%; animation-duration: 8s; animation-delay: 4.5s;"></div>
+<div class="ambient-bubble" style="width: 10px; height: 10px; left: 33%; animation-duration: 11s; animation-delay: 1.2s;"></div>
+<div class="ambient-bubble" style="width: 16px; height: 16px; left: 45%; animation-duration: 10s; animation-delay: 6s;"></div>
+<div class="ambient-bubble" style="width: 7px; height: 7px; left: 52%; animation-duration: 14s; animation-delay: 3.2s;"></div>
+<div class="ambient-bubble" style="width: 18px; height: 18px; left: 62%; animation-duration: 9.5s; animation-delay: 0.8s;"></div>
+<div class="ambient-bubble" style="width: 11px; height: 11px; left: 71%; animation-duration: 12s; animation-delay: 5s;"></div>
+<div class="ambient-bubble" style="width: 24px; height: 24px; left: 80%; animation-duration: 7.5s; animation-delay: 2.7s;"></div>
+<div class="ambient-bubble" style="width: 9px; height: 9px; left: 89%; animation-duration: 13.5s; animation-delay: 4s;"></div>
+<div class="ambient-bubble" style="width: 13px; height: 13px; left: 95%; animation-duration: 10.5s; animation-delay: 1.8s;"></div>
+<div class="ambient-bubble" style="width: 6px; height: 6px; left: 12%; animation-duration: 15s; animation-delay: 7s;"></div>
+<div class="ambient-bubble" style="width: 15px; height: 15px; left: 39%; animation-duration: 8.5s; animation-delay: 8s;"></div>
+<div class="ambient-bubble" style="width: 20px; height: 20px; left: 67%; animation-duration: 11.5s; animation-delay: 6.5s;"></div>
+<!-- Additional depth bubbles -->
+<div class="ambient-bubble" style="width: 12px; height: 12px; left: 4%; animation-duration: 10s; animation-delay: 3.5s;"></div>
+<div class="ambient-bubble" style="width: 17px; height: 17px; left: 28%; animation-duration: 12.5s; animation-delay: 5.2s;"></div>
+<div class="ambient-bubble" style="width: 8px; height: 8px; left: 48%; animation-duration: 9.2s; animation-delay: 1.7s;"></div>
+<div class="ambient-bubble" style="width: 21px; height: 21px; left: 76%; animation-duration: 11s; animation-delay: 4.1s;"></div>
+<div class="ambient-bubble" style="width: 10px; height: 10px; left: 85%; animation-duration: 14s; animation-delay: 6.8s;"></div>
+<div class="ambient-bubble" style="width: 15px; height: 15px; left: 92%; animation-duration: 8.8s; animation-delay: 2.3s;"></div>
+</div>
+<!-- Dedicated Dynamic Bubble Trail Container -->
+<div class="fixed inset-0 pointer-events-none z-40 overflow-hidden" id="drag-bubble-canvas"></div>
+<!-- INTERACTIVE CURSOR / DRAG FISH FOLLOWER COMPANION -->
+<div class="fixed top-0 left-0 z-50 pointer-events-none transition-opacity duration-300" id="drag-follower-fish" style="transform: translate(-100px, -100px); will-change: transform; opacity: 0.95;">
+<div class="relative filter drop-shadow-[0_8px_18px_rgba(28,181,184,0.45)]" id="follower-fish-sprite" style="transition: transform 0.2s ease-out;">
+<svg class="w-14 h-14 md:w-16 md:h-16" style="image-rendering: pixelated;" viewbox="0 0 32 32">
+<!-- Follower Aquamarine Coral Pixel Fish -->
+<!-- Body Teal & Cyan -->
+<rect fill="#14b8a6" height="12" width="16" x="8" y="10"></rect>
+<rect fill="#0d9488" height="8" width="20" x="6" y="12"></rect>
+<!-- Bioluminescent White & Cyan Stripes -->
+<rect fill="#ffffff" height="12" width="3" x="12" y="10"></rect>
+<rect fill="#0f766e" height="12" width="1" x="11" y="10"></rect>
+<rect fill="#0f766e" height="12" width="1" x="15" y="10"></rect>
+<rect fill="#ffffff" height="10" width="3" x="19" y="11"></rect>
+<!-- Tail Fin -->
+<rect fill="#5eead4" height="10" width="4" x="2" y="11"></rect>
+<rect fill="#2dd4bf" height="8" width="2" x="1" y="12"></rect>
+<!-- Glowing Eye & Pupil -->
+<rect fill="#ffffff" height="2" width="2" x="22" y="13"></rect>
+<rect fill="#042f2e" height="1" width="1" x="23" y="13"></rect>
+<!-- Pectoral Fin -->
+<rect fill="#99f6e4" height="3" width="4" x="14" y="15"></rect>
+</svg>
+<!-- Follower Fish Drag Indicator Tag -->
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-teal-950/80 border border-teal-400/40 text-[9px] font-mono text-teal-200 whitespace-nowrap shadow-md pointer-events-none opacity-0 md:group-hover:opacity-100" id="follower-status-badge">
+      Swimmer ✦
+    </div>
+</div>
+</div>
+<!-- Interactive Floating Escort Clownfish (now draggable as well!) -->
+<div class="fixed right-6 bottom-24 z-30 pointer-events-auto transition-transform duration-500 ease-out hidden lg:block draggable-fish" id="escort-fish">
+<div class="group relative cursor-pointer" onclick="feedFish()">
+<div class="fish-bob drop-shadow-[0_12px_24px_rgba(249,115,22,0.45)]">
+<svg class="w-20 h-20" style="image-rendering: pixelated;" viewbox="0 0 32 32">
+<!-- Body Orange -->
+<rect fill="#f97316" height="12" width="16" x="8" y="10"></rect>
+<rect fill="#ea580c" height="8" width="20" x="6" y="12"></rect>
+<!-- White Stripes with Black Rim -->
+<rect fill="#ffffff" height="12" width="3" x="12" y="10"></rect>
+<rect fill="#1c1917" height="12" width="1" x="11" y="10"></rect>
+<rect fill="#1c1917" height="12" width="1" x="15" y="10"></rect>
+<rect fill="#ffffff" height="10" width="3" x="19" y="11"></rect>
+<!-- Tail Fin -->
+<rect fill="#fb923c" height="10" width="4" x="2" y="11"></rect>
+<rect fill="#ea580c" height="8" width="2" x="1" y="12"></rect>
+<!-- Eye & Pupil -->
+<rect fill="#ffffff" height="2" width="2" x="22" y="13"></rect>
+<rect fill="#000000" height="1" width="1" x="23" y="13"></rect>
+<!-- Pectoral Fin -->
+<rect fill="#fdba74" height="3" width="4" x="14" y="15"></rect>
+</svg>
+</div>
+<!-- Tooltip speech bubble -->
+<div class="absolute right-full top-2 mr-3 px-3 py-1.5 rounded-lg bg-teal-950/90 border border-teal-400/50 text-xs font-mono text-teal-200 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl">
+<span class="">Drag me or click to feed 🪸</span>
+</div>
+</div>
+</div>
+<!-- Persistent Global Top Sticky Navigation with Active Anchor Spy -->
+<header class="fixed top-0 left-0 right-0 z-40 px-4 md:px-8 py-3.5 backdrop-blur-md bg-[#022a36]/80 border-b border-teal-400/25 transition-all shadow-lg shadow-teal-950/20">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<!-- Brand & Dive Depth Monitor -->
+<a class="flex items-center gap-3 group" href="#home">
+<div class="w-10 h-10 rounded-xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-teal-200 group-hover:scale-105 transition-transform shadow-inner">
+<span class="text-xl">🐟</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-heading font-bold text-white text-base md:text-lg tracking-tight group-hover:text-teal-200 transition-colors">My Portfolio • Stuti Jain</span>
+<span class="inline-block w-2 h-2 rounded-full bg-teal-300 animate-pulse"></span>
+</div>
+<span class="text-xs text-teal-200/80 block font-mono" id="current-depth-nav">Depth: 18m Sunlit Coral Shelf</span>
+</div>
+</a>
+<!-- Smooth Navigation Pills -->
+<nav class="hidden lg:flex items-center gap-1 bg-[#011e27]/70 p-1.5 rounded-full border border-teal-400/35 backdrop-blur-md shadow-inner">
+<a class="nav-link px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all text-white/80 hover:text-white hover:bg-teal-400/20 active" href="#home">Home</a>
+<a class="nav-link px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all text-white/80 hover:text-white hover:bg-teal-400/20" href="#about">About</a>
+<a class="nav-link px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all text-white/80 hover:text-white hover:bg-teal-400/20" href="#skills">Skills</a>
+<a class="nav-link px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all text-white/80 hover:text-white hover:bg-teal-400/20" href="#projects">Projects</a>
+<a class="nav-link px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all text-white/80 hover:text-white hover:bg-teal-400/20" href="#design">Design</a>
+<a class="nav-link px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all text-white/80 hover:text-white hover:bg-teal-400/20" href="#education">Education</a>
+<a class="nav-link px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all text-white/80 hover:text-white hover:bg-teal-400/20" href="#certifications">Certifications</a>
+<a class="nav-link px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all text-white/80 hover:text-white hover:bg-teal-400/20" href="#contact">Contact</a>
+</nav>
+<!-- Action Button -->
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-300 text-teal-950 font-semibold text-xs md:text-sm hover:bg-teal-200 transition-all shadow-lg shadow-teal-400/25 active:scale-95" href="#contact">
+<span class="">Let's Connect</span>
+<span class="text-xs font-bold">↗</span>
+</a>
+</div>
+</div>
+</header>
+<!-- Left Floating Tropical Depth Indicator Gauge -->
+<aside class="fixed left-5 top-1/2 -translate-y-1/2 z-30 hidden xl:flex flex-col items-center gap-3 text-[10px] font-mono text-teal-200/70 pointer-events-none">
+<span class="text-teal-200 tracking-widest font-semibold uppercase text-[9px]">SURFACE</span>
+<div class="w-0.5 h-36 bg-gradient-to-b from-teal-300/80 via-teal-400/40 to-teal-700/80 relative">
+<div class="w-2.5 h-2.5 bg-teal-200 border-2 border-teal-950 rounded-full absolute -left-1 top-0 transition-all duration-200 shadow-[0_0_10px_#45e3df]" id="depth-pointer"></div>
+</div>
+<span class="tracking-widest uppercase text-[9px]">SEABED</span>
+</aside>
+<!-- UNIFIED TRANSITIONAL CONTINUOUS SCROLL CONTAINER -->
+<main class="ocean-container w-full pt-20">
+<!-- ========================================== -->
+<!-- 1. HOME SECTION                            -->
+<!-- ========================================== -->
+<section class="min-h-screen relative flex flex-col justify-center px-6 md:px-12 lg:px-20 py-20 border-b border-teal-400/15" id="home">
+<div class="max-w-6xl mx-auto w-full relative z-20">
+<!-- Sub-tag badge -->
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-400/20 border border-teal-300/40 text-teal-200 text-xs font-mono tracking-wider mb-8 fade-up-element shadow-sm revealed">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-300 animate-ping"></span>
+<span class="">WELCOME TO MY REEF // AIML &amp; WEB DEVELOPER</span>
+<span class="text-teal-300/50">|</span>
+<span class="text-teal-100 font-bold">DEPTH: 18M</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Intro Content -->
+<div class="lg:col-span-7 space-y-6 fade-up-element revealed">
+<h1 class="text-4xl md:text-6xl lg:text-7xl font-heading font-extrabold text-white tracking-tight leading-[1.08] drop-shadow-sm">
+              Hi,<br/>
+              I’m <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-teal-100 to-teal-300">Stuti Jain</span>
+</h1>
+<p class="text-xl md:text-2xl text-teal-100 font-medium">
+              CS student <span class="text-teal-300">•</span> Designer <span class="text-teal-300">•</span> Builder
+            </p>
+<p class="text-base md:text-lg text-white/90 max-w-xl leading-relaxed">
+              I love turning ideas into meaningful, high-performance digital experiences through coding, artificial intelligence, and playful interactive retro design.
+            </p>
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<a class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-teal-300 text-teal-950 font-semibold text-sm hover:bg-teal-200 transition-all shadow-lg shadow-teal-400/30 active:scale-95" href="#about">
+<span class="">Explore Reef Journey</span>
+<span class="">↓</span>
+</a>
+<a class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#033644]/70 border border-teal-400/40 text-teal-100 font-medium text-sm hover:bg-[#06485b] hover:text-white transition-all shadow-md" href="#projects">
+<span class="">View Projects</span>
+<span class="text-xs">↗</span>
+</a>
+</div>
+<!-- Current Academic Badge -->
+<div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl glass-card text-xs md:text-sm mt-4">
+<div class="w-8 h-8 rounded-lg bg-teal-400/30 flex items-center justify-center text-teal-100 text-base">
+                🎓
+              </div>
+<div>
+<span class="text-teal-200/80 text-[11px] block uppercase font-mono">Current Academic Station</span>
+<span class="text-white font-semibold">GL Bajaj • B.Tech CSE (AIML) 2nd Year</span>
+</div>
+</div>
+</div>
+<!-- Hero Clownfish Pixel Art Feature Card (Draggable!) -->
+<div class="lg:col-span-5 flex justify-center fade-up-element revealed">
+<div class="glass-card p-8 rounded-3xl text-center relative max-w-sm w-full border border-teal-300/45">
+<div class="absolute -top-3 -right-3 px-3 py-1 rounded-full bg-orange-500/25 border border-orange-300/50 text-orange-200 text-[11px] font-mono shadow-md">
+                Species: Amphiprion
+              </div>
+<div class="w-40 h-40 mx-auto fish-bob my-4 draggable-fish" title="Click and drag me across the water!">
+<svg class="w-full h-full drop-shadow-[0_12px_28px_rgba(249,115,22,0.55)] pointer-events-none" style="image-rendering: pixelated;" viewbox="0 0 32 32">
+<rect fill="#f97316" height="12" width="16" x="8" y="10"></rect>
+<rect fill="#ea580c" height="8" width="20" x="6" y="12"></rect>
+<rect fill="#ffffff" height="12" width="3" x="12" y="10"></rect>
+<rect fill="#1c1917" height="12" width="1" x="11" y="10"></rect>
+<rect fill="#1c1917" height="12" width="1" x="15" y="10"></rect>
+<rect fill="#ffffff" height="10" width="3" x="19" y="11"></rect>
+<rect fill="#fb923c" height="10" width="4" x="2" y="11"></rect>
+<rect fill="#ea580c" height="8" width="2" x="1" y="12"></rect>
+<rect fill="#ffffff" height="2" width="2" x="22" y="13"></rect>
+<rect fill="#000000" height="1" width="1" x="23" y="13"></rect>
+<rect fill="#fdba74" height="3" width="4" x="14" y="15"></rect>
+</svg>
+</div>
+<p class="text-xs font-mono text-teal-200/90 mb-3">*draggable coral fish • hold &amp; move*</p>
+<div class="grid grid-cols-2 gap-2 text-left pt-2 border-t border-teal-400/30 text-xs">
+<div>
+<span class="text-teal-200/70 block text-[10px]">CURRENT DEPTH</span>
+<span class="font-mono text-white font-bold">18 Meters</span>
+</div>
+<div>
+<span class="text-teal-200/70 block text-[10px]">WATER TEMP</span>
+<span class="font-mono text-white font-bold">24.5 °C</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Section Portal Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 fade-up-element revealed">
+<a class="glass-card p-4 rounded-2xl flex items-center gap-3.5 group" href="#about">
+<span class="text-xl p-2 rounded-lg bg-teal-400/20 group-hover:bg-teal-400/35 transition-colors">👤</span>
+<div>
+<span class="text-[10px] text-teal-200/80 font-mono block">DOSSIER</span>
+<span class="text-sm font-semibold text-white group-hover:text-teal-200 transition-colors">About Me →</span>
+</div>
+</a>
+<a class="glass-card p-4 rounded-2xl flex items-center gap-3.5 group" href="#skills">
+<span class="text-xl p-2 rounded-lg bg-teal-400/20 group-hover:bg-teal-400/35 transition-colors">⚡</span>
+<div>
+<span class="text-[10px] text-teal-200/80 font-mono block">TECH MATRIX</span>
+<span class="text-sm font-semibold text-white group-hover:text-teal-200 transition-colors">Skills Grid →</span>
+</div>
+</a>
+<a class="glass-card p-4 rounded-2xl flex items-center gap-3.5 group" href="#projects">
+<span class="text-xl p-2 rounded-lg bg-teal-400/20 group-hover:bg-teal-400/35 transition-colors">🚀</span>
+<div>
+<span class="text-[10px] text-teal-200/80 font-mono block">SHOWCASE</span>
+<span class="text-sm font-semibold text-white group-hover:text-teal-200 transition-colors">Projects →</span>
+</div>
+</a>
+<a class="glass-card p-4 rounded-2xl flex items-center gap-3.5 group" href="#contact">
+<span class="text-xl p-2 rounded-lg bg-teal-400/20 group-hover:bg-teal-400/35 transition-colors">📡</span>
+<div>
+<span class="text-[10px] text-teal-200/80 font-mono block">SONAR</span>
+<span class="text-sm font-semibold text-white group-hover:text-teal-200 transition-colors">Let's Connect →</span>
+</div>
+</a>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- 2. ABOUT ME SECTION                        -->
+<!-- ========================================== -->
+<section class="min-h-screen relative flex flex-col justify-center px-6 md:px-12 lg:px-20 py-24 border-b border-teal-400/15" id="about">
+<div class="max-w-6xl mx-auto w-full relative z-20"><div class="absolute -left-10 top-1/4 pointer-events-none hidden lg:block opacity-75"><div class="relative w-28 h-40"><div class="ambient-bubble" style="width: 12px; height: 12px; left: 20%; animation-duration: 7s;"></div><div class="ambient-bubble" style="width: 18px; height: 18px; left: 50%; animation-duration: 9s; animation-delay: 1.5s;"></div><div class="ambient-bubble" style="width: 8px; height: 8px; left: 80%; animation-duration: 6s; animation-delay: 3s;"></div></div></div>
+<!-- Section Tracker Tag -->
+<div class="flex items-center justify-between mb-8 fade-up-element revealed">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-400/20 border border-teal-300/40 text-teal-200 text-xs font-mono">
+<span class="">[ BIO_ENTRY_02 // SUBMERGED DOSSIER ]</span>
+</div>
+<span class="text-xs font-mono text-teal-200">DEPTH: 120M • MID-OCEAN CORRIDOR</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Bio Card -->
+<div class="lg:col-span-7 space-y-6 fade-up-element revealed">
+<h2 class="text-3xl md:text-5xl font-heading font-bold text-white tracking-tight">
+              About Me
+            </h2>
+<div class="glass-card p-6 md:p-8 rounded-3xl space-y-5">
+<p class="text-base md:text-lg text-white leading-relaxed">
+                I'm <strong class="text-teal-200 font-bold underline decoration-teal-300/50 underline-offset-4">Stuti Jain</strong>, a 2nd year B.Tech student at <strong class="text-white font-semibold">GL Bajaj Institute of Technology and Management</strong>, currently pursuing <span class="text-teal-200 font-mono font-medium">Computer Science &amp; Engineering (AIML)</span>.
+              </p>
+<p class="text-white/85 text-sm md:text-base leading-relaxed">
+                My passion lies at the intersection of robust algorithmic logic and delightful human interfaces. Whether engineering IoT irrigation sensors, designing solar energy calculators, or exploring machine learning models, I build with purpose and aesthetic precision. Beyond code, I create digital art and graphic design (posters and ad concepts) using Canva and Photopea, while learning Photoshop and UI/UX design.
+              </p>
+<div class="flex items-center justify-between pt-4 border-t border-teal-400/30 text-xs font-mono">
+<span class="text-teal-200 flex items-center gap-1.5 font-semibold">
+<span class="text-sm">👋</span> Nice to meet you! ~ (ᵔᵕᵔ)
+                </span>
+<span class="px-3 py-1 rounded-full bg-teal-400/25 text-white font-bold border border-teal-300/40">
+                  STATUS: OPEN FOR COLLABS
+                </span>
+</div>
+</div>
+<!-- Core Stats Array -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="glass-card p-4 rounded-2xl">
+<span class="text-[10px] font-mono text-teal-200/80 block">YEAR</span>
+<span class="text-xl font-heading font-bold text-white">2nd Year</span>
+<span class="text-[11px] text-teal-100/75 block mt-0.5">B.Tech Engineering</span>
+</div>
+<div class="glass-card p-4 rounded-2xl">
+<span class="text-[10px] font-mono text-teal-200/80 block">MAJOR</span>
+<span class="text-xl font-heading font-bold text-white">CSE (AIML)</span>
+<span class="text-[11px] text-teal-100/75 block mt-0.5">Machine Intelligence</span>
+</div>
+<div class="glass-card p-4 rounded-2xl">
+<span class="text-[10px] font-mono text-teal-200/80 block">CAMPUS</span>
+<span class="text-xl font-heading font-bold text-white">GL Bajaj</span>
+<span class="text-[11px] text-teal-100/75 block mt-0.5">Greater Noida, IN</span>
+</div>
+<div class="glass-card p-4 rounded-2xl">
+<span class="text-[10px] font-mono text-teal-200/80 block">CORE PASSION</span>
+<span class="text-xl font-heading font-bold text-white">Code + UI</span>
+<span class="text-[11px] text-teal-100/75 block mt-0.5">Fullstack + Design</span>
+</div>
+</div>
+</div>
+<!-- Right Interactive Pink Companion Station (Draggable!) -->
+<div class="lg:col-span-5 flex justify-center fade-up-element revealed">
+<div class="glass-card p-8 rounded-3xl text-center relative max-w-sm w-full border border-pink-400/35">
+<div class="inline-block px-3 py-1 rounded-full bg-pink-500/20 border border-pink-400/40 text-pink-200 text-xs font-mono mb-4">
+                REEF COMPANION • INTERACTIVE
+              </div>
+<!-- Pink Pixel Fish -->
+<div class="w-36 h-36 mx-auto fish-bob my-4 draggable-fish active:scale-95 transition-transform" id="pink-fish-container" title="Drag me anywhere!">
+<svg class="w-full h-full drop-shadow-[0_12px_24px_rgba(236,72,153,0.45)] pointer-events-none" style="image-rendering: pixelated;" viewbox="0 0 32 32">
+<rect fill="#ec4899" height="12" width="16" x="8" y="10"></rect>
+<rect fill="#db2777" height="8" width="20" x="6" y="12"></rect>
+<rect fill="#ffffff" height="12" width="4" x="12" y="10"></rect>
+<rect fill="#831843" height="12" width="1" x="11" y="10"></rect>
+<rect fill="#ffffff" height="10" width="3" x="19" y="11"></rect>
+<rect fill="#f472b6" height="10" width="4" x="2" y="11"></rect>
+<rect fill="#ffffff" height="2" width="2" x="22" y="13"></rect>
+<rect fill="#000000" height="1" width="1" x="23" y="13"></rect>
+<rect fill="#fbcfe8" height="3" width="4" x="14" y="15"></rect>
+</svg>
+</div>
+<button class="px-5 py-2.5 rounded-full bg-pink-500/30 border border-pink-400/50 text-white font-medium text-xs font-mono hover:bg-pink-500/40 transition-all active:scale-95 shadow-md" onclick="feedFish()">
+                🫧 Click to Feed Fish Pellets
+              </button>
+<p class="text-[11px] text-teal-100/70 font-mono mt-3">Coordinates: 28.4744° N, 77.5040° E</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- 3. SKILLS SECTION                          -->
+<!-- ========================================== -->
+<section class="min-h-screen relative flex flex-col justify-center px-6 md:px-12 lg:px-20 py-24 border-b border-teal-400/15" id="skills">
+<div class="max-w-6xl mx-auto w-full relative z-20">
+<!-- Section Tracker Tag -->
+<div class="flex items-center justify-between mb-8 fade-up-element revealed">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-400/20 border border-teal-300/40 text-teal-200 text-xs font-mono mb-2">
+<span class="">TECH MATRIX // SUB-NODE 03</span>
+</div>
+<h2 class="text-3xl md:text-5xl font-heading font-bold text-white tracking-tight">Skills &amp; Capabilities</h2>
+</div>
+<span class="text-xs font-mono text-teal-200">DEPTH: 450M • TWILIGHT ZONE</span>
+</div>
+<p class="text-white/85 max-w-2xl mb-10 text-sm md:text-base fade-up-element revealed">
+          Specialized technical competencies across programming foundations, artificial intelligence, responsive frontend architecture, and user experience design.
+        </p>
+<!-- 9 Interactive Skill Cards Grid -->
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5 fade-up-element revealed">
+<!-- 1. Java -->
+<div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center group cursor-default">
+<div class="w-12 h-12 rounded-xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 group-hover:bg-teal-400/35 transition-all">
+              ☕
+            </div>
+<h3 class="text-base font-heading font-bold text-white group-hover:text-teal-200 transition-colors">Java</h3>
+<span class="text-xs text-teal-100/80 font-mono mt-1">Core &amp; OOP</span>
+</div>
+<!-- 2. C / C++ -->
+<div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center group cursor-default">
+<div class="w-12 h-12 rounded-xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 group-hover:bg-teal-400/35 transition-all">
+              ⚙️
+            </div>
+<h3 class="text-base font-heading font-bold text-white group-hover:text-teal-200 transition-colors">C / C++</h3>
+<span class="text-xs text-teal-100/80 font-mono mt-1">System Architecture</span>
+</div>
+<!-- 3. Python -->
+<div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center group cursor-default">
+<div class="w-12 h-12 rounded-xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 group-hover:bg-teal-400/35 transition-all">
+              🐍
+            </div>
+<h3 class="text-base font-heading font-bold text-white group-hover:text-teal-200 transition-colors">Python</h3>
+<span class="text-xs text-teal-100/80 font-mono mt-1">Data &amp; Automation</span>
+</div>
+<!-- 4. DSA -->
+<div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center group cursor-default">
+<div class="w-12 h-12 rounded-xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 group-hover:bg-teal-400/35 transition-all">
+              🧩
+            </div>
+<h3 class="text-base font-heading font-bold text-white group-hover:text-teal-200 transition-colors">DSA</h3>
+<span class="text-xs text-teal-100/80 font-mono mt-1">Data Structures</span>
+</div>
+<!-- 5. Machine Learning -->
+<div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center group cursor-default">
+<div class="w-12 h-12 rounded-xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 group-hover:bg-teal-400/35 transition-all">
+              🧠
+            </div>
+<h3 class="text-base font-heading font-bold text-white group-hover:text-teal-200 transition-colors">Machine Learning</h3>
+<span class="text-xs text-teal-100/80 font-mono mt-1">Predictive Models</span>
+</div>
+<!-- 6. Web Development -->
+<div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center group cursor-default">
+<div class="w-12 h-12 rounded-xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 group-hover:bg-teal-400/35 transition-all">
+              💻
+            </div>
+<h3 class="text-base font-heading font-bold text-white group-hover:text-teal-200 transition-colors">Web Dev</h3>
+<span class="text-xs text-teal-100/80 font-mono mt-1">HTML, CSS, JS</span>
+</div>
+<!-- 7. UI/UX -->
+<div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center group cursor-default">
+<div class="w-12 h-12 rounded-xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 group-hover:bg-teal-400/35 transition-all">
+              🎨
+            </div>
+<h3 class="text-base font-heading font-bold text-white group-hover:text-teal-200 transition-colors">UI/UX Design</h3>
+<span class="text-xs text-teal-100/80 font-mono mt-1">Currently Learning</span>
+</div>
+<!-- 8. Design Tools -->
+<div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center group cursor-default">
+<div class="w-12 h-12 rounded-xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 group-hover:bg-teal-400/35 transition-all">
+              🖌️
+            </div>
+<h3 class="text-base font-heading font-bold text-white group-hover:text-teal-200 transition-colors">Design Tools</h3>
+<span class="text-xs text-teal-100/80 font-mono mt-1">Canva • Photopea • Photoshop (learning)</span>
+</div>
+<!-- 9. Problem Solving -->
+<div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center group cursor-default col-span-2 md:col-span-1">
+<div class="w-12 h-12 rounded-xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 group-hover:bg-teal-400/35 transition-all">
+              💡
+            </div>
+<h3 class="text-base font-heading font-bold text-white group-hover:text-teal-200 transition-colors">Problem Solving</h3>
+<span class="text-xs text-teal-100/80 font-mono mt-1">Logic &amp; Optimization</span>
+</div>
+<!-- Motivational Quote Banner -->
+<div class="glass-card p-6 rounded-2xl col-span-2 md:col-span-2 lg:col-span-3 flex items-center justify-between">
+<div class="space-y-1">
+<span class="text-teal-200 font-mono text-xs font-semibold">/* CURRENT PHILOSOPHY */</span>
+<p class="text-white font-heading italic text-sm md:text-base">
+                "Always learning, always building... finding elegance in algorithms and empathy in interfaces."
+              </p>
+</div>
+<span class="text-2xl hidden sm:block">🌊</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- 4. PROJECTS SECTION                        -->
+<!-- ========================================== -->
+<section class="min-h-screen relative flex flex-col justify-center px-6 md:px-12 lg:px-20 py-24 border-b border-teal-400/15" id="projects">
+<div class="max-w-6xl mx-auto w-full relative z-20"><div class="absolute -right-6 top-1/3 pointer-events-none hidden lg:block opacity-75"><div class="relative w-24 h-40"><div class="ambient-bubble" style="width: 10px; height: 10px; left: 15%; animation-duration: 8s; animation-delay: 0.5s;"></div><div class="ambient-bubble" style="width: 20px; height: 20px; left: 45%; animation-duration: 10s; animation-delay: 2s;"></div><div class="ambient-bubble" style="width: 7px; height: 7px; left: 75%; animation-duration: 6.5s; animation-delay: 3.8s;"></div></div></div>
+<!-- Section Tracker Tag -->
+<div class="flex items-center justify-between mb-8 fade-up-element revealed">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-400/20 border border-teal-300/40 text-teal-200 text-xs font-mono mb-2">
+<span class="">SUBMERGED SHOWCASE // 04 ACTIVE WORKS</span>
+</div>
+<h2 class="text-3xl md:text-5xl font-heading font-bold text-white tracking-tight">Featured Projects</h2>
+</div>
+<span class="text-xs font-mono text-teal-200">DEPTH: 950M • MIDNIGHT ZONE</span>
+</div>
+<p class="text-white/85 max-w-2xl mb-12 text-sm md:text-base fade-up-element revealed">
+          Crafted systems spanning intelligent embedded hardware, clean solar computing, disaster management, and sensory underwater web experiences.
+        </p>
+<!-- 4 Signature Projects Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 fade-up-element revealed">
+<!-- Project 1: AI Based Smart Irrigation System -->
+<div class="glass-card p-7 rounded-3xl flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-12 h-12 rounded-2xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-teal-100 text-xl group-hover:scale-105 transition-transform">
+                  🌱
+                </div>
+<span class="text-xs font-mono text-teal-100/70 font-semibold">01 / HARDWARE</span>
+</div>
+<span class="text-xs font-mono text-teal-200 uppercase tracking-wider block mb-1 font-bold">IoT &amp; Intelligence</span>
+<h3 class="text-xl font-heading font-bold text-white group-hover:text-teal-200 transition-colors mb-3">
+                AI Based Smart Irrigation System
+              </h3>
+<p class="text-white/85 text-sm leading-relaxed mb-6">
+                IoT + ML project engineered to monitor real-time soil hydration, temperature, and plant health while autonomously scheduling water dispersion.
+              </p>
+</div>
+<div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-2.5 py-1 rounded-md bg-teal-400/20 text-teal-100 border border-teal-300/35 text-xs font-mono font-medium">Python</span>
+<span class="px-2.5 py-1 rounded-md bg-teal-400/20 text-teal-100 border border-teal-300/35 text-xs font-mono font-medium">ESP32</span>
+<span class="px-2.5 py-1 rounded-md bg-teal-400/20 text-teal-100 border border-teal-300/35 text-xs font-mono font-medium">ML</span>
+</div>
+<a class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-200 group-hover:text-white transition-colors" href="https://github.com/stutij121" target="_blank">
+<span class="">View GitHub Source</span>
+<span class="">↗</span>
+</a>
+</div>
+</div>
+<!-- Project 2: Solar Estimator -->
+<div class="glass-card p-7 rounded-3xl flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-12 h-12 rounded-2xl bg-yellow-400/20 border border-yellow-300/40 flex items-center justify-center text-yellow-200 text-xl group-hover:scale-105 transition-transform">
+                  ☀️
+                </div>
+<span class="text-xs font-mono text-teal-100/70 font-semibold">02 / WEB APP</span>
+</div>
+<span class="text-xs font-mono text-teal-200 uppercase tracking-wider block mb-1 font-bold">Sustainability Apps</span>
+<h3 class="text-xl font-heading font-bold text-white group-hover:text-teal-200 transition-colors mb-3">
+                Solar Estimator
+              </h3>
+<p class="text-white/85 text-sm leading-relaxed mb-6">
+                Web app calculating surface solar irradiance, rooftop solar feasibility, annual energy outputs, and capital amortization savings for homeowners.
+              </p>
+</div>
+<div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-2.5 py-1 rounded-md bg-teal-400/20 text-teal-100 border border-teal-300/35 text-xs font-mono font-medium">HTML5</span>
+<span class="px-2.5 py-1 rounded-md bg-teal-400/20 text-teal-100 border border-teal-300/35 text-xs font-mono font-medium">CSS3</span>
+<span class="px-2.5 py-1 rounded-md bg-teal-400/20 text-teal-100 border border-teal-300/35 text-xs font-mono font-medium">JavaScript</span>
+</div>
+<a class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-200 group-hover:text-white transition-colors" href="https://github.com/stutij121" target="_blank">
+<span class="">Explore App Repository</span>
+<span class="">↗</span>
+</a>
+</div>
+</div>
+<!-- Project 4: Disaster Management System -->
+<div class="glass-card p-7 rounded-3xl flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-12 h-12 rounded-2xl bg-red-400/20 border border-red-300/40 flex items-center justify-center text-red-100 text-xl group-hover:scale-105 transition-transform">
+🚨
+</div>
+<span class="text-xs font-mono text-teal-100/70 font-semibold">04 / SAFETY</span>
+</div>
+<span class="text-xs font-mono text-teal-200 uppercase tracking-wider block mb-1 font-bold">Emergency &amp; Public Safety</span>
+<h3 class="text-xl font-heading font-bold text-white group-hover:text-teal-200 transition-colors mb-3">
+Disaster Management System
+</h3>
+<p class="text-white/85 text-sm leading-relaxed mb-6">
+A disaster management project focused on faster emergency response and better coordination when every minute counts.
+</p>
+</div>
+<div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-2.5 py-1 rounded-md bg-teal-400/20 text-teal-100 border border-teal-300/35 text-xs font-mono font-medium">Disaster Response</span>
+<span class="px-2.5 py-1 rounded-md bg-teal-400/20 text-teal-100 border border-teal-300/35 text-xs font-mono font-medium">Emergency Management</span>
+</div>
+<a class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-200 group-hover:text-white transition-colors" href="https://github.com/stutij121" target="_blank">
+<span class="">View GitHub Source</span>
+<span class="">↗</span>
+</a>
+</div>
+</div>
+<!-- Project 3: Creative Portfolio Website -->
+<div class="glass-card p-7 rounded-3xl flex flex-col justify-between group border-teal-300/50">
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="w-12 h-12 rounded-2xl bg-cyan-400/25 border border-cyan-300/45 flex items-center justify-center text-cyan-100 text-xl group-hover:scale-105 transition-transform">
+                  🌊
+                </div>
+<span class="text-xs font-mono text-teal-100/70 font-semibold">03 / EXPERIENCE</span>
+</div>
+<span class="text-xs font-mono text-teal-200 uppercase tracking-wider block mb-1 font-bold">Creative Web Experience</span>
+<h3 class="text-xl font-heading font-bold text-white group-hover:text-teal-200 transition-colors mb-3">
+                Underwater Portfolio Website
+              </h3>
+<p class="text-white/85 text-sm leading-relaxed mb-6">
+                A minimal and aesthetic personal underwater diorama portfolio with interactive swimming companions, organic seaweeds, and bubble dynamics.
+              </p>
+</div>
+<div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-2.5 py-1 rounded-md bg-teal-400/20 text-teal-100 border border-teal-300/35 text-xs font-mono font-medium">HTML</span>
+<span class="px-2.5 py-1 rounded-md bg-teal-400/20 text-teal-100 border border-teal-300/35 text-xs font-mono font-medium">Tailwind</span>
+<span class="px-2.5 py-1 rounded-md bg-teal-400/20 text-teal-100 border border-teal-300/35 text-xs font-mono font-medium">Vanilla JS</span>
+</div>
+<a class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-200 group-hover:text-white transition-colors" href="#contact">
+<span class="">Currently Submerged Here</span>
+<span class="">⚓</span>
+</a>
+</div>
+</div>
+</div>
+<!-- GitHub Repository Direct Link -->
+<div class="mt-12 text-center fade-up-element revealed">
+<a class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#033644]/80 border border-teal-300/40 text-teal-100 hover:text-white hover:bg-teal-700/50 transition-all font-mono text-xs shadow-md" href="https://github.com/stutij121" target="_blank">
+<span class="">View 10+ More Repositories on GitHub @stutij121</span>
+<span class="">↗</span>
+</a>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- DESIGN WORK SECTION                        -->
+<!-- ========================================== -->
+<section class="relative flex flex-col justify-center px-6 md:px-12 lg:px-20 py-24 border-b border-teal-400/15" id="design">
+<div class="max-w-6xl mx-auto w-full relative z-20">
+<div class="flex items-center justify-between mb-8 fade-up-element revealed">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-400/20 border border-teal-300/40 text-teal-200 text-xs font-mono mb-2">
+<span class="">CREATIVE REEF // DESIGN GALLERY</span>
+</div>
+<h2 class="text-3xl md:text-5xl font-heading font-bold text-white tracking-tight">Design Work</h2>
+</div>
+<span class="text-xs font-mono text-teal-200 hidden sm:block">DEPTH: 1,400M • KELP GARDENS</span>
+</div>
+<p class="text-white/85 max-w-2xl mb-10 text-sm md:text-base fade-up-element revealed">
+Alongside code, I create digital art and graphic design. Browse my full collection of creative work on Google Drive.
+</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5 mb-8 fade-up-element revealed">
+<div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center group">
+<div class="w-12 h-12 rounded-xl bg-pink-500/20 border border-pink-300/40 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-all">🖼️</div>
+<h3 class="text-base font-heading font-bold text-white group-hover:text-teal-200 transition-colors">Posters</h3>
+<span class="text-xs text-teal-100/80 font-mono mt-1">Graphic Design</span>
+</div>
+<div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center group">
+<div class="w-12 h-12 rounded-xl bg-pink-500/20 border border-pink-300/40 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-all">📣</div>
+<h3 class="text-base font-heading font-bold text-white group-hover:text-teal-200 transition-colors">Ad Concepts</h3>
+<span class="text-xs text-teal-100/80 font-mono mt-1">Creative Direction</span>
+</div>
+</div>
+<div class="glass-card p-6 md:p-8 rounded-3xl space-y-5 fade-up-element revealed">
+<div>
+<span class="text-xs font-mono text-teal-200 font-semibold block mb-3">/* TOOLS I USE & LEARN */</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-full bg-teal-400/20 text-teal-100 border border-teal-300/35 text-xs font-mono font-medium">Canva</span>
+<span class="px-3 py-1.5 rounded-full bg-teal-400/20 text-teal-100 border border-teal-300/35 text-xs font-mono font-medium">Photopea</span>
+<span class="px-3 py-1.5 rounded-full bg-teal-400/20 text-teal-100 border border-teal-300/35 text-xs font-mono font-medium">Photoshop (learning)</span>
+<span class="px-3 py-1.5 rounded-full bg-teal-400/20 text-teal-100 border border-teal-300/35 text-xs font-mono font-medium">UI/UX (learning)</span>
+</div>
+</div>
+<a class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-teal-300 text-teal-950 font-semibold text-sm hover:bg-teal-200 transition-all shadow-lg shadow-teal-400/25 active:scale-95" href="https://drive.google.com/drive/u/0/folders/1BkriKwG57bW5nLZGN8T40b3jfg4jo64k" target="_blank" rel="noopener noreferrer">
+<span class="">View My Design Work on Google Drive</span>
+<span class="font-bold">↗</span>
+</a>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- 5. EDUCATION SECTION                       -->
+<!-- ========================================== -->
+<section class="min-h-screen relative flex flex-col justify-center px-6 md:px-12 lg:px-20 py-24 border-b border-teal-400/15" id="education">
+<div class="max-w-6xl mx-auto w-full relative z-20">
+<!-- Section Tracker Tag -->
+<div class="flex items-center justify-between mb-8 fade-up-element revealed">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-400/20 border border-teal-300/40 text-teal-200 text-xs font-mono mb-2">
+<span class="">CHRONOLOGICAL DEPTH // ACADEMIC JOURNEY</span>
+</div>
+<h2 class="text-3xl md:text-5xl font-heading font-bold text-white tracking-tight">Education</h2>
+</div>
+<span class="text-xs font-mono text-teal-200">DEPTH: 1,820M • ABYSSAL ZONE</span>
+</div>
+<p class="text-white/85 max-w-2xl mb-12 text-sm md:text-base fade-up-element revealed">
+          Foundational milestones in Computer Science, Machine Learning, and rigorous academic study, navigating technical currents.
+        </p>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start fade-up-element revealed">
+<!-- Left Academic Timeline -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Timeline Item 1: B.Tech -->
+<div class="glass-card p-6 md:p-8 rounded-3xl relative border-l-4 border-l-teal-300">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-teal-400/30 text-teal-100 font-mono text-xs font-bold">B.TECH MILESTONE</span>
+<span class="text-xs text-teal-200 font-mono flex items-center gap-1 font-semibold">
+<span class="w-2 h-2 rounded-full bg-teal-300 inline-block animate-pulse"></span> Ongoing
+                  </span>
+</div>
+<span class="font-mono text-xs text-teal-100/80">2024 – Present</span>
+</div>
+<h3 class="text-xl md:text-2xl font-heading font-bold text-white mb-1">
+                GL Bajaj Institute of Technology and Management
+              </h3>
+<p class="text-teal-200 font-semibold text-sm md:text-base mb-4">
+                B.Tech Computer Science &amp; Engineering (AIML) • 2nd Year
+              </p>
+<div class="flex flex-wrap gap-2 text-xs font-mono text-white/90">
+<span class="px-3 py-1 rounded-lg bg-teal-900/60 border border-teal-400/30">Data Structures &amp; Algorithms</span>
+<span class="px-3 py-1 rounded-lg bg-teal-900/60 border border-teal-400/30">AI Fundamentals</span>
+<span class="px-3 py-1 rounded-lg bg-teal-900/60 border border-teal-400/30">Object Oriented Programming</span>
+<span class="px-3 py-1 rounded-lg bg-teal-900/60 border border-teal-400/30">Discrete Mathematics</span>
+</div>
+</div>
+<!-- Timeline Item 2: Class 12 -->
+<div class="glass-card p-6 md:p-8 rounded-3xl relative border-l-4 border-l-teal-300/80">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+<span class="px-2.5 py-0.5 rounded-full bg-white/20 text-white font-mono text-xs font-semibold">SENIOR SECONDARY SCHOOL</span>
+<span class="font-mono text-xs text-teal-100/80">2023 • CBSE Board</span>
+</div>
+<h3 class="text-xl font-heading font-bold text-white mb-1">
+                Class 12 — CBSE
+              </h3>
+<div class="flex items-center gap-3">
+<span class="text-2xl font-mono font-bold text-teal-200">91.6%</span>
+<span class="text-sm text-white/85">PCM with Computer Science Specialization</span>
+</div>
+</div>
+<!-- Timeline Item 3: Class 10 -->
+<div class="glass-card p-6 md:p-8 rounded-3xl relative border-l-4 border-l-teal-300/60">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+<span class="px-2.5 py-0.5 rounded-full bg-white/20 text-white font-mono text-xs font-semibold">SECONDARY SCHOOL</span>
+<span class="font-mono text-xs text-teal-100/80">2021 • CBSE Board</span>
+</div>
+<h3 class="text-xl font-heading font-bold text-white mb-1">
+                Class 10 — CBSE
+              </h3>
+<div class="flex items-center gap-3">
+<span class="text-2xl font-mono font-bold text-teal-200">96.4%</span>
+<span class="text-sm text-white/85">Merit Distinction Honor Roll</span>
+</div>
+</div>
+</div>
+<!-- Right Academic Rigor Card & Yellowfin Fish (Draggable!) -->
+<div class="lg:col-span-4 space-y-6">
+<div class="glass-card p-6 rounded-3xl text-center border-yellow-300/30">
+<span class="px-3 py-1 rounded-full bg-yellow-400/20 border border-yellow-300/40 text-yellow-200 text-xs font-mono inline-block mb-4">
+                REEF COMPANION • YELLOWFIN
+              </span>
+<div class="w-32 h-32 mx-auto fish-bob my-2 draggable-fish" title="Drag this yellowfin fish across the reef!">
+<svg class="w-full h-full drop-shadow-[0_12px_24px_rgba(234,179,8,0.4)] pointer-events-none" style="image-rendering: pixelated;" viewbox="0 0 32 32">
+<rect fill="#eab308" height="12" width="16" x="8" y="10"></rect>
+<rect fill="#ca8a04" height="8" width="20" x="6" y="12"></rect>
+<rect fill="#ffffff" height="12" width="3" x="12" y="10"></rect>
+<rect fill="#ffffff" height="10" width="3" x="19" y="11"></rect>
+<rect fill="#fde047" height="10" width="4" x="2" y="11"></rect>
+<rect fill="#ffffff" height="2" width="2" x="22" y="13"></rect>
+<rect fill="#000000" height="1" width="1" x="23" y="13"></rect>
+<rect fill="#fef08a" height="3" width="4" x="14" y="15"></rect>
+</svg>
+</div>
+<p class="text-xs text-teal-100/80 font-mono italic">
+                "Every algorithm mastered is another league explored in the computational abyss."
+              </p>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="glass-card p-4 rounded-2xl text-center">
+<span class="text-[10px] font-mono text-teal-100/70 block">CLASS 10</span>
+<span class="text-2xl font-mono font-bold text-teal-200">96.4%</span>
+<span class="text-[10px] text-white/80 block mt-1">Distinction</span>
+</div>
+<div class="glass-card p-4 rounded-2xl text-center">
+<span class="text-[10px] font-mono text-teal-100/70 block">CLASS 12</span>
+<span class="text-2xl font-mono font-bold text-teal-200">91.6%</span>
+<span class="text-[10px] text-white/80 block mt-1">Science Merit</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- 6. CERTIFICATIONS SECTION                  -->
+<!-- ========================================== -->
+<section class="min-h-screen relative flex flex-col justify-center px-6 md:px-12 lg:px-20 py-24 border-b border-teal-400/15" id="certifications">
+<div class="max-w-6xl mx-auto w-full relative z-20">
+<!-- Section Tracker Tag -->
+<div class="flex items-center justify-between mb-8 fade-up-element revealed">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-400/20 border border-teal-300/40 text-teal-200 text-xs font-mono mb-2">
+<span class="">ACROSTIC CREDENTIALS // SUB-NODE 06</span>
+</div>
+<h2 class="text-3xl md:text-5xl font-heading font-bold text-white tracking-tight">Certifications</h2>
+</div>
+<span class="text-xs font-mono text-teal-200">DEPTH: 2,400M • TRENCH CREST</span>
+</div>
+<p class="text-white/85 max-w-2xl mb-12 text-sm md:text-base fade-up-element revealed">
+          Validated engineering competencies, machine learning modules, and creative architecture accredited by global digital academies.
+        </p>
+<!-- 4 Verified Credentials Rows -->
+<div class="space-y-4 max-w-4xl fade-up-element revealed">
+<!-- Cert 1: Python -->
+<div class="glass-card p-5 md:p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-teal-100 text-xl group-hover:scale-105 transition-transform">
+                🏅
+              </div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-lg font-heading font-bold text-white group-hover:text-teal-200 transition-colors">Python (Basic to Advanced)</h3>
+<span class="px-2 py-0.5 rounded-full bg-teal-400/30 text-teal-100 text-[10px] font-mono font-bold">ACCREDITED</span>
+</div>
+<span class="text-xs text-teal-100/80 font-mono">HackerRank Verified Domain Competency</span>
+</div>
+</div>
+<div class="flex items-center gap-4 self-end sm:self-center">
+<span class="font-mono text-xs text-teal-100/70">Issued 2025</span>
+<span class="w-8 h-8 rounded-full bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-teal-200 text-xs group-hover:translate-x-1 transition-transform">→</span>
+</div>
+</div>
+<!-- Cert 2: Java -->
+<div class="glass-card p-5 md:p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-teal-100 text-xl group-hover:scale-105 transition-transform">
+                ☕
+              </div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-lg font-heading font-bold text-white group-hover:text-teal-200 transition-colors">Java Programming</h3>
+<span class="px-2 py-0.5 rounded-full bg-teal-400/30 text-teal-100 text-[10px] font-mono font-bold">CORE SYSTEMS</span>
+</div>
+<span class="text-xs text-teal-100/80 font-mono">Coursera Professional Specialization</span>
+</div>
+</div>
+<div class="flex items-center gap-4 self-end sm:self-center">
+<span class="font-mono text-xs text-teal-100/70">Issued 2025</span>
+<span class="w-8 h-8 rounded-full bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-teal-200 text-xs group-hover:translate-x-1 transition-transform">→</span>
+</div>
+</div>
+<!-- Cert 3: Web Development -->
+<div class="glass-card p-5 md:p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-teal-100 text-xl group-hover:scale-105 transition-transform">
+                🌐
+              </div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-lg font-heading font-bold text-white group-hover:text-teal-200 transition-colors">Web Development</h3>
+<span class="px-2 py-0.5 rounded-full bg-teal-400/30 text-teal-100 text-[10px] font-mono font-bold">FULL STACK</span>
+</div>
+<span class="text-xs text-teal-100/80 font-mono">freeCodeCamp Responsive Web Design</span>
+</div>
+</div>
+<div class="flex items-center gap-4 self-end sm:self-center">
+<span class="font-mono text-xs text-teal-100/70">Issued 2024</span>
+<span class="w-8 h-8 rounded-full bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-teal-200 text-xs group-hover:translate-x-1 transition-transform">→</span>
+</div>
+</div>
+<!-- Cert 4: UI/UX Design Fundamentals -->
+<div class="glass-card p-5 md:p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-teal-100 text-xl group-hover:scale-105 transition-transform">
+                🎨
+              </div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-lg font-heading font-bold text-white group-hover:text-teal-200 transition-colors">UI/UX Design Fundamentals</h3>
+<span class="px-2 py-0.5 rounded-full bg-teal-400/30 text-teal-100 text-[10px] font-mono font-bold">HCI PRINCIPLES</span>
+</div>
+<span class="text-xs text-teal-100/80 font-mono">Coursera Interface &amp; Experience Design</span>
+</div>
+</div>
+<div class="flex items-center gap-4 self-end sm:self-center">
+<span class="font-mono text-xs text-teal-100/70">Issued 2024</span>
+<span class="w-8 h-8 rounded-full bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-teal-200 text-xs group-hover:translate-x-1 transition-transform">→</span>
+</div>
+</div>
+</div>
+<!-- Verification Hash Note -->
+<div class="mt-8 flex items-center gap-2 text-xs font-mono text-teal-200 fade-up-element revealed">
+<span class="w-2 h-2 rounded-full bg-teal-300 shadow-[0_0_8px_#2dd4bf]"></span>
+<span class="">All credential records verified through institutional public key signatures.</span>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- 7. CONTACT / LET'S CONNECT                 -->
+<!-- ========================================== -->
+<section class="min-h-screen relative flex flex-col justify-center px-6 md:px-12 lg:px-20 py-24" id="contact">
+<div class="max-w-6xl mx-auto w-full relative z-20"><div class="absolute left-1/2 -translate-x-1/2 bottom-10 pointer-events-none hidden md:block opacity-70"><div class="relative w-40 h-28 mx-auto"><div class="ambient-bubble" style="width: 9px; height: 9px; left: 25%; animation-duration: 6.8s;"></div><div class="ambient-bubble" style="width: 16px; height: 16px; left: 50%; animation-duration: 8.2s; animation-delay: 1.2s;"></div><div class="ambient-bubble" style="width: 11px; height: 11px; left: 75%; animation-duration: 7.4s; animation-delay: 2.6s;"></div></div></div>
+<!-- Section Tracker Tag -->
+<div class="flex items-center justify-between mb-8 fade-up-element revealed">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-400/20 border border-teal-300/40 text-teal-200 text-xs font-mono mb-2">
+<span class="">SONAR NODE // LET'S CONNECT</span>
+</div>
+<h2 class="text-3xl md:text-5xl font-heading font-bold text-white tracking-tight">Let’s Connect</h2>
+</div>
+<span class="text-xs font-mono text-teal-200">DEPTH: 3,200M • REEF SANCTUARY BASE</span>
+</div>
+<p class="text-white/85 max-w-2xl mb-12 text-sm md:text-base fade-up-element revealed">
+          Have a project in mind, a question about machine learning, or just want to say hi? Drop a sonar pulse or reach out through my personal coordinates.
+        </p>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start fade-up-element revealed">
+<!-- Left: Contact Details & Sonar Ping Form -->
+<div class="lg:col-span-7 space-y-6">
+<!-- Direct Transmission Cards -->
+<div class="space-y-3">
+<!-- Email -->
+<a class="glass-card p-4 rounded-2xl flex items-center justify-between group" href="mailto:stutij121@gmail.com">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-teal-400/25 text-teal-100 flex items-center justify-center text-lg">
+                    ✉️
+                  </div>
+<div>
+<span class="text-[10px] font-mono text-teal-100/70 block">DIRECT TRANSMISSION</span>
+<span class="text-sm md:text-base font-semibold text-white group-hover:text-teal-200 transition-colors">stutij121@gmail.com</span>
+</div>
+</div>
+<span class="text-xs font-mono px-3 py-1 rounded-lg bg-teal-400/20 border border-teal-300/40 text-teal-100">Copy</span>
+</a>
+<!-- LinkedIn -->
+<a class="glass-card p-4 rounded-2xl flex items-center justify-between group" href="https://www.linkedin.com/in/stuti-jain-379050297?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-blue-500/25 text-blue-200 flex items-center justify-center text-lg">
+                    💼
+                  </div>
+<div>
+<span class="text-[10px] font-mono text-teal-100/70 block">PROFESSIONAL REEF</span>
+<span class="text-sm md:text-base font-semibold text-white group-hover:text-teal-200 transition-colors">linkedin.com/in/stuti-jain-379050297</span>
+</div>
+</div>
+<span class="text-xs font-mono text-teal-200">Connect ↗</span>
+</a>
+<!-- GitHub -->
+<a class="glass-card p-4 rounded-2xl flex items-center justify-between group" href="https://github.com/stutij121" target="_blank">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-teal-400/20 text-white flex items-center justify-center text-lg">
+                    🐙
+                  </div>
+<div>
+<span class="text-[10px] font-mono text-teal-100/70 block">SOURCE REPOSITORY</span>
+<span class="text-sm md:text-base font-semibold text-white group-hover:text-teal-200 transition-colors">github.com/stutij121</span>
+</div>
+</div>
+<span class="text-xs font-mono text-teal-200">Explore ↗</span>
+</a>
+<!-- Creative Work (Google Drive) -->
+<a class="glass-card p-4 rounded-2xl flex items-center justify-between group" href="https://drive.google.com/drive/u/0/folders/1BkriKwG57bW5nLZGN8T40b3jfg4jo64k" target="_blank" rel="noopener noreferrer">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-pink-500/25 text-pink-200 flex items-center justify-center text-lg">
+🎨
+</div>
+<div>
+<span class="text-[10px] font-mono text-teal-100/70 block">CREATIVE GALLERY</span>
+<span class="text-sm md:text-base font-semibold text-white group-hover:text-teal-200 transition-colors">My Design Work (Google Drive)</span>
+</div>
+</div>
+<span class="text-xs font-mono text-teal-200">Browse ↗</span>
+</a>
+</div>
+<!-- Interactive Dispatch Sonar Ping Form -->
+<div class="glass-card p-6 md:p-8 rounded-3xl space-y-4">
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-lg font-heading font-bold text-white flex items-center gap-2">
+<span class="">📡 Dispatch Sonar Ping</span>
+</h3>
+<span class="text-[11px] font-mono text-teal-100 bg-teal-400/30 px-2.5 py-0.5 rounded-full border border-teal-300/40">Fast Response</span>
+</div>
+<form class="space-y-4" onsubmit="handleSonarPing(event)">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="text-xs font-mono text-teal-100/80 block mb-1.5">Your Name</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-[#022a36]/80 border border-teal-400/35 text-white placeholder-teal-100/40 text-sm focus:outline-none focus:border-teal-300 transition-colors" placeholder="e.g. Captain Nemo" required="" type="text"/>
+</div>
+<div>
+<label class="text-xs font-mono text-teal-100/80 block mb-1.5">Return Frequency (Email)</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-[#022a36]/80 border border-teal-400/35 text-white placeholder-teal-100/40 text-sm focus:outline-none focus:border-teal-300 transition-colors" placeholder="nemo@nautilus.dev" required="" type="email"/>
+</div>
+</div>
+<div>
+<label class="text-xs font-mono text-teal-100/80 block mb-1.5">Transmission Payload</label>
+<textarea class="w-full px-4 py-2.5 rounded-xl bg-[#022a36]/80 border border-teal-400/35 text-white placeholder-teal-100/40 text-sm focus:outline-none focus:border-teal-300 transition-colors resize-none" placeholder="Hello Stuti, saw your AI Smart Irrigation project and would love to chat about..." required="" rows="3"></textarea>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="text-[11px] font-mono text-teal-100/70 flex items-center gap-1">
+                    🔒 Directly routes to private terminal
+                  </span>
+<button class="px-6 py-2.5 rounded-full bg-teal-300 text-teal-950 font-semibold text-xs md:text-sm hover:bg-teal-200 transition-all shadow-lg shadow-teal-400/30 active:scale-95 flex items-center gap-2" id="ping-btn" type="submit">
+<span class="">Send Signal</span>
+<span class="">→</span>
+</button>
+</div>
+<div class="hidden text-xs font-mono text-teal-100 pt-2 text-center" id="ping-status"></div>
+</form>
+</div>
+</div>
+<!-- Right: Thanks for Swimming By Pixel Box & Status (Draggable fish inside!) -->
+<div class="lg:col-span-5 space-y-6">
+<div class="glass-card p-8 rounded-3xl text-center space-y-4">
+<div class="w-28 h-28 mx-auto fish-bob draggable-fish" title="Drag me to explore the seafloor!">
+<svg class="w-full h-full drop-shadow-[0_12px_24px_rgba(249,115,22,0.45)] pointer-events-none" style="image-rendering: pixelated;" viewbox="0 0 32 32">
+<rect fill="#f97316" height="12" width="16" x="8" y="10"></rect>
+<rect fill="#ea580c" height="8" width="20" x="6" y="12"></rect>
+<rect fill="#ffffff" height="12" width="3" x="12" y="10"></rect>
+<rect fill="#1c1917" height="12" width="1" x="11" y="10"></rect>
+<rect fill="#1c1917" height="12" width="1" x="15" y="10"></rect>
+<rect fill="#ffffff" height="10" width="3" x="19" y="11"></rect>
+<rect fill="#fb923c" height="10" width="4" x="2" y="11"></rect>
+<rect fill="#ffffff" height="2" width="2" x="22" y="13"></rect>
+<rect fill="#000000" height="1" width="1" x="23" y="13"></rect>
+<rect fill="#fdba74" height="3" width="4" x="14" y="15"></rect>
+</svg>
+</div>
+<h4 class="text-xl font-heading font-bold text-white">
+                Thanks for swimming by!
+              </h4>
+<p class="text-pink-300 font-mono text-xl font-extrabold">&lt;3</p>
+<p class="text-white/85 text-xs md:text-sm leading-relaxed max-w-xs mx-auto">
+                You’ve traveled down to the coral floor. Drag your mouse anywhere to leave luminous bubble streams!
+              </p>
+<button class="px-5 py-2.5 rounded-full bg-teal-400/25 border border-teal-300/40 text-teal-100 text-xs font-mono hover:bg-teal-400/35 transition-all active:scale-95 inline-flex items-center gap-2 shadow-md" onclick="scatterFood()">
+<span class="">🍤 Scatter Pixel Fish Food</span>
+</button>
+</div>
+<!-- Current Availability Card -->
+<div class="glass-card p-6 rounded-3xl space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-xs font-mono text-teal-100/80">Current Availability</span>
+<span class="px-2.5 py-0.5 rounded-full bg-emerald-400/30 text-emerald-100 text-[10px] font-mono border border-emerald-300/40 font-bold">
+                  Active // Ready
+                </span>
+</div>
+<div class="grid grid-cols-2 gap-3 text-xs">
+<div>
+<span class="text-teal-100/70 block text-[10px] uppercase font-mono">Opportunity</span>
+<span class="font-semibold text-white">Summer 2025 Internships</span>
+</div>
+<div>
+<span class="text-teal-100/70 block text-[10px] uppercase font-mono">Focus Areas</span>
+<span class="font-semibold text-white">AIML • Full-Stack • UX</span>
+</div>
+</div>
+<div class="pt-3 border-t border-teal-400/25 flex items-center justify-between text-[11px] font-mono text-teal-200">
+<span class="">Timezone: IST (UTC+5:30)</span>
+<span class="">Echo Ping: 12ms</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Coordinates indicator -->
+<div class="mt-16 text-center text-xs font-mono text-teal-100/80 fade-up-element revealed">
+<span class="">Expedition Sector 07 • Bottom Reef Coordinates: 28.4744° N, 77.5040° E</span>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- REALISTIC SEAFLOOR FLORA BOTANICAL SVG     -->
+<!-- ========================================== -->
+<div class="relative w-full overflow-hidden pointer-events-none z-10 -mt-8" style="height: 250px;">
+<svg class="w-full h-full preserve-3d" fill="none" viewbox="0 0 1440 250" xmlns="http://www.w3.org/2000/svg">
+<!-- Deep Ocean Floor Gradient Hills -->
+<path d="M0,160 C320,130 560,190 900,150 C1200,120 1360,170 1440,160 L1440,250 L0,250 Z" fill="#022a36"></path>
+<path d="M0,185 C260,160 680,210 1050,180 C1280,160 1390,195 1440,185 L1440,250 L0,250 Z" fill="#011b24"></path>
+<!-- Swaying Ribbon Kelp Left -->
+<g class="sway-1" style="transform-origin: 90px 250px;">
+<path d="M90,250 C75,170 120,100 85,30 C75,10 65,0 60,0 C60,25 85,85 65,150 C55,195 75,225 90,250 Z" fill="url(#kelp-grad-1)"></path>
+</g>
+<!-- Swaying Coral Cluster Left -->
+<g class="sway-2" style="transform-origin: 180px 250px;">
+<path d="M180,250 C160,195 140,140 155,100 C160,80 180,75 185,95 C190,120 180,170 200,195 C215,160 230,120 250,140 C260,155 240,195 230,250 Z" fill="url(#coral-pink-1)"></path>
+</g>
+<!-- Center Seaweed Plumes -->
+<g class="sway-1" style="transform-origin: 560px 250px;">
+<path d="M560,250 C540,160 585,85 555,20 C550,5 540,2 538,2 C542,30 570,100 545,170 C535,210 550,230 560,250 Z" fill="url(#kelp-grad-2)"></path>
+</g>
+<g class="sway-2" style="transform-origin: 680px 250px;">
+<path d="M680,250 C660,200 640,160 650,120 C655,105 670,100 675,115 C680,135 670,175 685,195 C695,170 710,140 725,155 C735,165 720,195 710,250 Z" fill="url(#coral-pink-2)"></path>
+</g>
+<!-- Swaying Coral Flora Right -->
+<g class="sway-2" style="transform-origin: 1120px 250px;">
+<path d="M1120,250 C1095,180 1070,115 1095,65 C1105,40 1130,45 1135,70 C1145,110 1125,165 1150,190 C1170,150 1195,105 1220,130 C1230,150 1205,195 1185,250 Z" fill="url(#coral-pink-1)"></path>
+</g>
+<g class="sway-1" style="transform-origin: 1260px 250px;">
+<path d="M1260,250 C1285,165 1235,90 1270,15 C1278,2 1290,0 1292,0 C1286,30 1255,95 1285,165 C1300,200 1275,225 1260,250 Z" fill="url(#kelp-grad-1)"></path>
+</g>
+<!-- Seafloor Starfish & Pearls -->
+<circle cx="210" cy="225" fill="#45e3df" opacity="0.9" r="4.5"></circle>
+<circle cx="225" cy="220" fill="#f472b6" opacity="0.95" r="3.5"></circle>
+<polygon fill="#f59e0b" points="190,222 193,230 201,230 195,235 197,242 190,237 183,242 185,235 179,230 187,230"></polygon>
+<polygon fill="#fbbf24" points="1040,224 1043,231 1051,231 1045,236 1047,243 1040,238 1033,243 1035,236 1029,231 1037,231"></polygon>
+<!-- Color Gradient Defs -->
+<defs>
+<lineargradient id="kelp-grad-1" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#45e3df"></stop>
+<stop offset="50%" stop-color="#147c87"></stop>
+<stop offset="100%" stop-color="#054c5e"></stop>
+</lineargradient>
+<lineargradient id="kelp-grad-2" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#2dd4bf"></stop>
+<stop offset="50%" stop-color="#0e6872"></stop>
+<stop offset="100%" stop-color="#033644"></stop>
+</lineargradient>
+<lineargradient id="coral-pink-1" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#f472b6"></stop>
+<stop offset="45%" stop-color="#db2777"></stop>
+<stop offset="100%" stop-color="#831843"></stop>
+</lineargradient>
+<lineargradient id="coral-pink-2" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#ec4899"></stop>
+<stop offset="50%" stop-color="#be185d"></stop>
+<stop offset="100%" stop-color="#500724"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<!-- Persistent Global Ocean Footer -->
+<footer class="w-full bg-[#01161d] border-t border-teal-400/20 py-8 px-6 text-xs text-teal-100/80 font-mono relative z-20">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-2">
+<span class="">⚓ Designed &amp; Engineered by</span>
+<strong class="text-teal-200 font-semibold">Stuti Jain</strong>
+<span class="">• Underwater Portfolio Expedition</span>
+</div>
+<div class="flex items-center gap-6 text-[11px] text-teal-200">
+<a class="hover:text-white transition-colors" href="#home">Surface to Top ↑</a>
+<span class="">•</span>
+<span class="">Depth: 3,200m Abyss Floor</span>
+<span class="">•</span>
+<span class="text-emerald-300">All Systems Nominal</span>
+</div>
+</div>
+</footer>
+</main>
+<!-- ========================================== -->
+<!-- SCRIPT: DRAG TRAILS, DRAG FISH FOLLOWER,   -->
+<!-- DRAGGABLE CORAL FISH & BUBBLE DYNAMICS     -->
+<!-- ========================================== -->
+<script>
+    // 1. Ambient Low-Density Subtle Bubbles
+    const bubbleContainer = document.getElementById('ambient-bubbles-layer');
+    const bubbleCount = 12;
+    for (let i = 0; i < bubbleCount; i++) {
+      spawnAmbientBubble(i * 1.5);
+    }
+
+    function spawnAmbientBubble(delay = 0) {
+      if (!bubbleContainer) return;
+      const b = document.createElement('div');
+      b.className = 'ambient-bubble';
+      const size = Math.floor(Math.random() * 12) + 7; // 7px to 19px
+      b.style.width = size + 'px';
+      b.style.height = size + 'px';
+      b.style.left = (Math.random() * 94 + 3) + '%';
+      b.style.animationDuration = (Math.random() * 7 + 9) + 's';
+      b.style.animationDelay = delay + 's';
+      bubbleContainer.appendChild(b);
+    }
+
+    // 2. Interactive Click-to-Burst Micro-Bubble Fountains
+    window.addEventListener('click', (e) => {
+      if (e.target.closest('a, button, input, textarea, .draggable-fish')) return;
+      createBubbleBurst(e.clientX, e.clientY, 5);
+    });
+
+    function createBubbleBurst(x, y, count = 4) {
+      for (let i = 0; i < count; i++) {
+        const burst = document.createElement('div');
+        burst.className = 'fixed rounded-full pointer-events-none z-50';
+        burst.style.background = 'radial-gradient(circle at 30% 30%, #fff, rgba(69, 227, 223, 0.75))';
+        burst.style.border = '1px solid rgba(255, 255, 255, 0.9)';
+        const s = Math.floor(Math.random() * 8) + 6;
+        burst.style.width = s + 'px';
+        burst.style.height = s + 'px';
+        burst.style.left = (x + (Math.random() * 20 - 10)) + 'px';
+        burst.style.top = (y + (Math.random() * 20 - 10)) + 'px';
+        burst.style.transition = 'all 0.85s cubic-bezier(0.16, 1, 0.3, 1)';
+        document.body.appendChild(burst);
+        setTimeout(() => {
+          burst.style.transform = `translate(${(Math.random()-0.5)*40}px, -${Math.random()*65 + 30}px) scale(1.4)`;
+          burst.style.opacity = '0';
+        }, 10);
+        setTimeout(() => burst.remove(), 900);
+      }
+    }
+
+    // ========================================================
+    // 3. INTERACTIVE MOUSE DRAG BUBBLE TRAILS & FOLLOWER FISH
+    // ========================================================
+    const dragCanvas = document.getElementById('drag-bubble-canvas');
+    const followerFish = document.getElementById('drag-follower-fish');
+    const followerSprite = document.getElementById('follower-fish-sprite');
+
+    let isMouseDown = false;
+    let mouseX = window.innerWidth * 0.75;
+    let mouseY = window.innerHeight * 0.45;
+    let fishX = mouseX;
+    let fishY = mouseY;
+    let fishFacingRight = true;
+    let lastEmitTime = 0;
+    let lastMouthBubbleTime = 0;
+    let fishVelocity = 0;
+
+    // Track mouse and drag states
+    window.addEventListener('mousedown', (e) => {
+      // Don't interfere with form typing
+      if (e.target.closest('input, textarea')) return;
+      isMouseDown = true;
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      spawnDragBubble(e.clientX, e.clientY, true);
+    });
+
+    window.addEventListener('mouseup', () => {
+      isMouseDown = false;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+
+      const now = performance.now();
+      // When dragging (mouse down or rapid movement), spawn stream of bubbles along drag path
+      const emitInterval = isMouseDown ? 28 : 55; // dense bubbling when dragging
+      if (now - lastEmitTime > emitInterval) {
+        spawnDragBubble(e.clientX, e.clientY, isMouseDown);
+        lastEmitTime = now;
+      }
+    });
+
+    // Touch support for mobile dragging
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches[0]) {
+        mouseX = e.touches[0].clientX;
+        mouseY = e.touches[0].clientY;
+        const now = performance.now();
+        if (now - lastEmitTime > 35) {
+          spawnDragBubble(mouseX, mouseY, true);
+          lastEmitTime = now;
+        }
+      }
+    }, { passive: true });
+
+    // Emit effervescent stream of floating translucent bubbles
+    function spawnDragBubble(x, y, isIntense = false) {
+      if (!dragCanvas) return;
+      const b = document.createElement('div');
+      b.className = 'drag-bubble';
+
+      const baseSize = isIntense ? (Math.random() * 14 + 8) : (Math.random() * 10 + 6);
+      b.style.width = baseSize + 'px';
+      b.style.height = baseSize + 'px';
+
+      // Scatter slightly around mouse pointer
+      const jitterX = (Math.random() - 0.5) * (isIntense ? 24 : 14);
+      const jitterY = (Math.random() - 0.5) * (isIntense ? 24 : 14);
+      b.style.left = (x + jitterX) + 'px';
+      b.style.top = (y + jitterY) + 'px';
+
+      dragCanvas.appendChild(b);
+
+      // Random float upward and organic wobble
+      requestAnimationFrame(() => {
+        const driftX = (Math.random() - 0.5) * 60;
+        const floatUp = -(Math.random() * 90 + 50);
+        const scale = Math.random() * 0.5 + 0.9;
+        b.style.transform = `translate(${driftX}px, ${floatUp}px) scale(${scale})`;
+        b.style.opacity = '0';
+      });
+
+      // Cleanup
+      setTimeout(() => {
+        b.remove();
+      }, 1250);
+    }
+
+    // Fish Follower Smooth Animation Loop
+    function updateFishFollower() {
+      // Smooth lerp toward mouse / drag point with slight natural delay
+      const targetX = mouseX + (fishFacingRight ? -36 : 36);
+      const targetY = mouseY - 15;
+
+      const dx = targetX - fishX;
+      const dy = targetY - fishY;
+      const distance = Math.hypot(dx, dy);
+
+      fishVelocity = distance;
+
+      // Adjust orientation (flip facing direction smoothly)
+      if (Math.abs(dx) > 8) {
+        fishFacingRight = dx > 0;
+      }
+
+      // Lerp movement
+      const ease = isMouseDown ? 0.12 : 0.07;
+      fishX += dx * ease;
+      fishY += dy * ease;
+
+      // Calculate slight swim angle
+      const angle = Math.max(-28, Math.min(28, dy * 0.35));
+
+      if (followerFish) {
+        followerFish.style.transform = `translate3d(${fishX - 28}px, ${fishY - 28}px, 0)`;
+      }
+
+      if (followerSprite) {
+        // Facing transform: default SVG faces right
+        const scaleX = fishFacingRight ? 1 : -1;
+        followerSprite.style.transform = `scaleX(${scaleX}) rotate(${fishFacingRight ? angle : -angle}deg)`;
+
+        // Wiggle faster when moving briskly or during mouse drag
+        if (distance > 3 || isMouseDown) {
+          followerSprite.classList.add('fish-swimming-active');
+        } else {
+          followerSprite.classList.remove('fish-swimming-active');
+        }
+      }
+
+      // Fish releases tiny bubbles from mouth as it swims along
+      const now = performance.now();
+      if ((distance > 5 || isMouseDown) && now - lastMouthBubbleTime > (isMouseDown ? 120 : 220)) {
+        emitMouthBubble(fishX, fishY, fishFacingRight);
+        lastMouthBubbleTime = now;
+      }
+
+      requestAnimationFrame(updateFishFollower);
+    }
+    requestAnimationFrame(updateFishFollower);
+
+    function emitMouthBubble(fx, fy, facingRight) {
+      if (!dragCanvas) return;
+      const mb = document.createElement('div');
+      mb.className = 'drag-bubble';
+      const sz = Math.random() * 6 + 4;
+      mb.style.width = sz + 'px';
+      mb.style.height = sz + 'px';
+      // Mouth coordinates
+      const mx = fx + (facingRight ? 24 : -24);
+      const my = fy + 4;
+      mb.style.left = mx + 'px';
+      mb.style.top = my + 'px';
+      dragCanvas.appendChild(mb);
+
+      requestAnimationFrame(() => {
+        const drift = (facingRight ? -1 : 1) * (Math.random() * 20 + 8);
+        mb.style.transform = `translate(${drift}px, -${Math.random() * 45 + 25}px) scale(0.6)`;
+        mb.style.opacity = '0';
+      });
+
+      setTimeout(() => mb.remove(), 950);
+    }
+
+    // ========================================================
+    // 4. INTERACTIVELY DRAGGABLE REEF FISH ELEMENTS
+    // ========================================================
+    function makeElementDraggable(el) {
+      let isDragging = false;
+      let startX, startY;
+      let initialLeft, initialTop;
+      let isAbsolute = false;
+
+      function onStart(e) {
+        // Prevent trigger inside buttons or inputs
+        if (e.target.closest('button, a, input, textarea')) return;
+
+        isDragging = true;
+        const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+        const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+
+        startX = clientX;
+        startY = clientY;
+
+        const rect = el.getBoundingClientRect();
+        initialLeft = rect.left;
+        initialTop = rect.top;
+
+        // Switch to fixed position smoothly on first drag
+        if (!isAbsolute) {
+          el.style.width = rect.width + 'px';
+          el.style.height = rect.height + 'px';
+          el.style.position = 'fixed';
+          el.style.left = initialLeft + 'px';
+          el.style.top = initialTop + 'px';
+          el.style.margin = '0';
+          el.style.zIndex = '45';
+          isAbsolute = true;
+        }
+
+        // Release a cheerful puff of bubbles
+        createBubbleBurst(clientX, clientY, 4);
+
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onEnd);
+        window.addEventListener('touchmove', onMove, { passive: false });
+        window.addEventListener('touchend', onEnd);
+      }
+
+      function onMove(e) {
+        if (!isDragging) return;
+        if (e.cancelable && e.type === 'touchmove') e.preventDefault();
+
+        const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+        const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+
+        const deltaX = clientX - startX;
+        const deltaY = clientY - startY;
+
+        el.style.left = (initialLeft + deltaX) + 'px';
+        el.style.top = (initialTop + deltaY) + 'px';
+
+        // Emit drag trail bubbles from the dragged fish
+        if (Math.random() > 0.45) {
+          spawnDragBubble(clientX, clientY, true);
+        }
+      }
+
+      function onEnd(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onEnd);
+        window.removeEventListener('touchmove', onMove);
+        window.removeEventListener('touchend', onEnd);
+
+        // Bubble settling puff at new home coordinates
+        const rect = el.getBoundingClientRect();
+        createBubbleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 5);
+      }
+
+      el.addEventListener('mousedown', onStart);
+      el.addEventListener('touchstart', onStart, { passive: true });
+    }
+
+    // Attach drag handler to all interactive coral fish companions
+    document.querySelectorAll('.draggable-fish').forEach(fishEl => {
+      makeElementDraggable(fishEl);
+    });
+
+    // ========================================================
+    // 5. SCROLL DEPTH SPY & GLOBAL REVEALS
+    // ========================================================
+    const sections = [
+      { id: 'home', depth: '18m Sunlit Coral Shelf' },
+      { id: 'about', depth: '120m Mid-Ocean Corridor' },
+      { id: 'skills', depth: '450m Twilight Shelf' },
+      { id: 'projects', depth: '950m Midnight Abyss' },
+      { id: 'design', depth: '1,400m Kelp Gardens' },
+      { id: 'education', depth: '1,820m Abyssal Plain' },
+      { id: 'certifications', depth: '2,400m Trench Crest' },
+      { id: 'contact', depth: '3,200m Seafloor Base' }
+    ];
+
+    const depthNavLabel = document.getElementById('current-depth-nav');
+    const depthPointer = document.getElementById('depth-pointer');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const escortFish = document.getElementById('escort-fish');
+
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 200;
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollFraction = Math.min(1, Math.max(0, window.scrollY / (totalHeight || 1)));
+
+      if (depthPointer) {
+        depthPointer.style.top = (scrollFraction * 94) + '%';
+      }
+
+      // Escort fish gentle bob with scroll
+      if (escortFish && !escortFish.style.position.includes('fixed')) {
+        escortFish.style.transform = `translateY(${Math.sin(window.scrollY * 0.005) * 16}px)`;
+      }
+
+      sections.forEach(sec => {
+        const el = document.getElementById(sec.id);
+        if (!el) return;
+        const top = el.offsetTop;
+        const height = el.offsetHeight;
+        if (scrollPos >= top && scrollPos < top + height) {
+          if (depthNavLabel) depthNavLabel.textContent = `Depth: ${sec.depth}`;
+          navLinks.forEach(link => {
+            if (link.getAttribute('href') === `#${sec.id}`) {
+              link.classList.add('active');
+            } else {
+              link.classList.remove('active');
+            }
+          });
+        }
+      });
+    }, { passive: true });
+
+    // Scroll Reveal Intersection Observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-up-element').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // Feeding interactions
+    function feedFish() {
+      for (let i = 0; i < 4; i++) {
+        const pellet = document.createElement('div');
+        pellet.className = 'fixed w-2.5 h-2.5 rounded-full bg-amber-300 border border-amber-100 pointer-events-none z-50 shadow-md';
+        pellet.style.left = (window.innerWidth / 2 + (Math.random() * 60 - 30)) + 'px';
+        pellet.style.top = (window.innerHeight / 2 - 80) + 'px';
+        pellet.style.transition = 'all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+        document.body.appendChild(pellet);
+        setTimeout(() => {
+          pellet.style.transform = `translate(${(Math.random()-0.5)*40}px, 140px) scale(0.5)`;
+          pellet.style.opacity = '0';
+        }, 10);
+        setTimeout(() => pellet.remove(), 1300);
+      }
+    }
+
+    function scatterFood() {
+      for (let i = 0; i < 8; i++) {
+        const food = document.createElement('div');
+        food.className = 'fixed w-2 h-2 rounded bg-orange-400 border border-yellow-200 pointer-events-none z-50';
+        food.style.left = (Math.random() * window.innerWidth * 0.8 + window.innerWidth * 0.1) + 'px';
+        food.style.top = (window.scrollY + window.innerHeight * 0.4) + 'px';
+        food.style.transition = 'all 2s ease-in';
+        document.body.appendChild(food);
+        setTimeout(() => {
+          food.style.transform = 'translateY(190px) rotate(45deg)';
+          food.style.opacity = '0';
+        }, 10);
+        setTimeout(() => food.remove(), 2100);
+      }
+    }
+
+    // Sonar Form Handler
+    function handleSonarPing(e) {
+      e.preventDefault();
+      const btn = document.getElementById('ping-btn');
+      const status = document.getElementById('ping-status');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>Transmitting...</span>';
+      }
+      setTimeout(() => {
+        if (btn) {
+          btn.innerHTML = '<span>Signal Dispatched! ✓</span>';
+          btn.classList.remove('bg-teal-300');
+          btn.classList.add('bg-emerald-300', 'text-emerald-950');
+        }
+        if (status) {
+          status.textContent = 'Transmission acknowledged by Stuti Jain’s terminal. Echo received!';
+          status.classList.remove('hidden');
+        }
+      }, 900);
+    }
+  </script>
+</body></html>
